@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Guess the Number</title>
+</head>
+<body>
+  <h2>Guess the Number (1-10)</h2>
+  <input id="guess" type="number" placeholder="Enter your guess">
+  <button onclick="checkGuess()">Submit</button>
+  <p id="message"></p>
+
+  <script>
+    // Computer picks a random number between 1 and 10
+    let secretNumber = Math.floor(Math.random() * 10) + 1;
+
+    function checkGuess() {
+      let userGuess = parseInt(document.getElementById("guess").value);
+      let msg = "";
+
+      if (userGuess === secretNumber) {
+        msg = "Correct! You guessed the number!";
+      } else if (userGuess > secretNumber) {
+        msg = "Too high! Try again.";
+      } else {
+        msg = "Too low! Try again.";
+      }
+
+      document.getElementById("message").innerText = msg;
+    }
+  </script>
+</body>
+</html>
